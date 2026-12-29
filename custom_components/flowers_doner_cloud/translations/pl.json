@@ -1,0 +1,69 @@
+{
+  "title": "Flowers: rośliny do podlania",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Twój dom we flowers",
+        "description": "Na {site} otwórz **Dom → Home Assistant**, włącz dostęp i skopiuj klucz.\n\nCo 15 minut Home Assistant zapyta flowers.doner.cloud o rośliny do podlania. Wysyła klucz, język i wersję dodatku, a gdy odhaczysz roślinę, także to, którą; serwer widzi też Twój adres IP, jak każda strona. Prywatność: {privacy}",
+        "data": {
+          "api_key": "Klucz dla Home Assistant"
+        },
+        "data_description": {
+          "api_key": "Otwiera tylko listę roślin do podlania. W każdej chwili wyłączysz go albo wymienisz we flowers."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Klucz przestał działać",
+        "description": "Został wyłączony albo wymieniony. Na {site} otwórz **Dom → Home Assistant** i skopiuj obecny klucz.",
+        "data": {
+          "api_key": "Klucz dla Home Assistant"
+        },
+        "data_description": {
+          "api_key": "Wklej klucz tego samego domu. Dla innego domu dodaj integrację jeszcze raz."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "flowers.doner.cloud nie odpowiada. Spróbuj za chwilę.",
+      "invalid_auth": "Ten klucz nie otwiera żadnego domu. Skopiuj go jeszcze raz: ma 22 znaki."
+    },
+    "abort": {
+      "already_configured": "Ten dom jest już dodany.",
+      "reauth_successful": "Nowy klucz działa."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "waiting": {
+        "name": "Czekające rośliny",
+        "state_attributes": {
+          "plants": {
+            "name": "Które"
+          },
+          "late": {
+            "name": "Zaległe"
+          }
+        }
+      },
+      "next_watering": {
+        "name": "Następne podlewanie"
+      }
+    },
+    "todo": {
+      "to_water": {
+        "name": "Do podlania"
+      }
+    }
+  },
+  "exceptions": {
+    "invalid_key": {
+      "message": "Nic się nie zapisało: flowers nie przyjmuje już tego klucza. Wklej obecny w ustawieniach integracji."
+    },
+    "not_written": {
+      "message": "Nic się nie zapisało: flowers.doner.cloud nie odpowiada. Spróbuj za chwilę."
+    },
+    "no_rename": {
+      "message": "Nazwy roślin zmienia się we flowers. Tutaj można tylko odhaczyć roślinę albo cofnąć odhaczenie."
+    }
+  }
+}

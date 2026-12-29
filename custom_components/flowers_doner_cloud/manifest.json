@@ -1,0 +1,12 @@
+{
+  "domain": "flowers_doner_cloud",
+  "name": "Flowers: plants to water",
+  "codeowners": ["@adahyto"],
+  "config_flow": true,
+  "documentation": "https://github.com/adahyto/ha-flowers",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/adahyto/ha-flowers/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

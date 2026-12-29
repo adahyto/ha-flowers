@@ -1,0 +1,91 @@
+blueprint:
+  name: "Flowers: pora podlać"
+  description: >-
+    Raz dziennie, o wybranej godzinie, wysyła powiadomienie z roślinami, które czekają; gdy nic nie czeka, milczy.
+    Przycisk „Podlane” odhacza rośliny z powiadomienia, a flowers zapisuje podlanie.
+  domain: automation
+  author: adahyto
+  homeassistant:
+    min_version: 2026.3.0
+  source_url: https://github.com/adahyto/ha-flowers/blob/main/blueprints/automation/flowers_doner_cloud/water_reminder_pl.yaml
+  input:
+    plants:
+      name: "Lista Do podlania"
+      selector:
+        entity:
+          filter:
+            - integration: flowers_doner_cloud
+              domain: todo
+    phone:
+      name: "Telefon"
+      description: "Z aplikacją Home Assistant. Dla drugiego telefonu utwórz jeszcze jedną automatyzację."
+      selector:
+        device:
+          filter:
+            - integration: mobile_app
+    at:
+      name: "O której"
+      default: "18:00:00"
+      selector:
+        time:
+
+mode: queued
+
+variables:
+  title: "Pora podlać"
+  button: "Podlane"
+
+triggers:
+  - trigger: time
+    at: !input at
+    id: at
+  - trigger: event
+    event_type: mobile_app_notification_action
+    id: button
+
+# The button carries the numbers of the plants it was sent with, so it works after a restart too.
+conditions:
+  - condition: template
+    value_template: >-
+      {{ trigger.id == 'at' or (trigger.event.data.action | default('', true)).startswith('FLOWERS_P') }}
+
+actions:
+  - action: todo.get_items
+    target:
+      entity_id: !input plants
+    data:
+      status: needs_action
+    response_variable: lists
+  - variables:
+      waiting: "{{ lists.values() | map(attribute='items') | first }}"
+  - if:
+      - condition: trigger
+        id: button
+    then:
+      - repeat:
+          for_each: >-
+            {{ waiting | selectattr('uid', 'in', trigger.event.data.action.split('_')) | map(attribute='uid') | list }}
+          sequence:
+            - action: todo.update_item
+              target:
+                entity_id: !input plants
+              data:
+                item: "{{ repeat.item }}"
+                status: completed
+    # At the time, and when somebody presses Run to try it
+    else:
+      - condition: template
+        value_template: "{{ waiting | count > 0 }}"
+      - domain: mobile_app
+        type: notify
+        device_id: !input phone
+        title: "{{ title }}"
+        message: >-
+          {% for plant in waiting -%}
+          {{ plant.summary }}{{ ': ' ~ plant.description if plant.description }}{{ '\n' if not loop.last }}
+          {%- endfor %}
+        data:
+          tag: flowers_doner_cloud
+          actions:
+            - action: "FLOWERS_{{ waiting | map(attribute='uid') | join('_') }}"
+              title: "{{ button }}"

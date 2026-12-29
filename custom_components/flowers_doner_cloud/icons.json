@@ -1,0 +1,20 @@
+{
+  "entity": {
+    "sensor": {
+      "waiting": {
+        "default": "mdi:watering-can",
+        "state": {
+          "0": "mdi:flower"
+        }
+      },
+      "next_watering": {
+        "default": "mdi:calendar-clock"
+      }
+    },
+    "todo": {
+      "to_water": {
+        "default": "mdi:watering-can"
+      }
+    }
+  }
+}
