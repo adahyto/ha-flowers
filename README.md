@@ -25,11 +25,9 @@ much. No ads and no e-mail address: a home is a name and a password. [See a samp
 
 You need Home Assistant 2026.3 or newer and a home in [flowers](https://flowers.doner.cloud/).
 
-1. In the Marketplace (HACS) open the menu ⋮ → **Custom repositories**, paste
-   `https://github.com/adahyto/ha-flowers` and choose the type **Integration**.
-2. Find **Flowers: plants to water**, download it and restart Home Assistant.
-3. In flowers open **Home → Home Assistant**, turn the access on and copy the key.
-4. **Settings → Devices & services → Add integration → Flowers: plants to water**, and paste the key. For another home
+1. In the Marketplace (HACS) find **Flowers: plants to water**, download it and restart Home Assistant.
+2. In flowers open **Home → Home Assistant**, turn the access on and copy the key.
+3. **Settings → Devices & services → Add integration → Flowers: plants to water**, and paste the key. For another home
    add the integration once more.
 
 To install by hand, copy `custom_components/flowers_doner_cloud` to the `custom_components` folder of your configuration
