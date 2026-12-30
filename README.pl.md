@@ -26,11 +26,9 @@ podlania i ilość wody. Bez reklam i bez adresu e-mail: dom to nazwa i hasło.
 
 Potrzebny jest Home Assistant 2026.3 albo nowszy i dom we [flowers](https://flowers.doner.cloud/).
 
-1. W Marketplace (HACS) otwórz menu ⋮ → **Niestandardowe repozytoria**, wklej `https://github.com/adahyto/ha-flowers`
-   i wybierz typ **Integracja**.
-2. Znajdź **Flowers: plants to water**, pobierz i uruchom Home Assistant ponownie.
-3. We flowers otwórz **Dom → Home Assistant**, włącz dostęp i skopiuj klucz.
-4. **Ustawienia → Urządzenia i usługi → Dodaj integrację → Flowers: rośliny do podlania** i wklej klucz. Dla drugiego domu
+1. W Marketplace (HACS) znajdź **Flowers: plants to water**, pobierz i uruchom Home Assistant ponownie.
+2. We flowers otwórz **Dom → Home Assistant**, włącz dostęp i skopiuj klucz.
+3. **Ustawienia → Urządzenia i usługi → Dodaj integrację → Flowers: rośliny do podlania** i wklej klucz. Dla drugiego domu
    dodaj integrację jeszcze raz.
 
 Ręcznie: skopiuj `custom_components/flowers_doner_cloud` do katalogu `custom_components` w swojej konfiguracji i uruchom
